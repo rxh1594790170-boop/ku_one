@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>局域网网页播放器</title>
+    <link rel="stylesheet" href="/styles.css?v=20260515-card-feed">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="player-pane">
+        <div class="video-wrap">
+          <video id="video" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"></video>
+        </div>
+        <div class="now">
+          <div>
+            <p id="status">等待加载接口</p>
+            <h1 id="nowTitle">局域网网页播放器</h1>
+          </div>
+          <div class="now-actions">
+            <button id="fullscreenButton" type="button" title="全屏观看">全屏</button>
+            <button id="copyLink" type="button" title="复制当前播放地址">复制</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="block">
+          <label for="interfaceSelect">接口</label>
+          <div class="row">
+            <select id="interfaceSelect"></select>
+            <button id="loadInterface" type="button">载入</button>
+          </div>
+          <div class="row">
+            <input id="customInterface" type="url" placeholder="粘贴 TVBox / CMS JSON 接口">
+            <button id="addInterface" type="button">添加</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <label for="siteSelect">资源站</label>
+          <select id="siteSelect"></select>
+          <div class="row">
+            <input id="keyword" type="search" placeholder="搜索片名">
+            <button id="search" type="button">搜索</button>
+          </div>
+          <div id="categoryRail" class="category-rail" aria-label="视频分类"></div>
+          <div class="filter-row">
+            <select id="categorySelect" title="分类">
+              <option value="">全部分类</option>
+            </select>
+            <select id="typeSelect" title="类型">
+              <option value="">全部类型</option>
+            </select>
+          </div>
+          <div class="filter-row one-side">
+            <input id="yearInput" type="number" inputmode="numeric" min="1900" max="2100" placeholder="年份">
+          </div>
+          <div id="extraFilters" class="extra-filters"></div>
+          <div class="pager">
+            <button id="prevPage" type="button">上一页</button>
+            <span id="pageInfo">第 1 页</span>
+            <button id="nextPage" type="button">下一页</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="results" type="button">结果</button>
+          <button class="tab" data-tab="episodes" type="button">详情</button>
+        </div>
+
+        <div id="results" class="list"></div>
+        <div id="episodes" class="list hidden"></div>
+      </aside>
+    </main>
+
+    <template id="resultTemplate">
+      <button class="result" type="button">
+        <img alt="">
+        <span>
+          <strong></strong>
+          <small></small>
+        </span>
+      </button>
+    </template>
+
+    <script src="/app.js?v=20260515-card-feed"></script>
+  </body>
+</html>
